@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CTR Prediction AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #6a11cb, #2575fc);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.card {
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.15);
+    padding: 35px;
+    width: 420px;
+    border-radius: 20px;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+    color: white;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 400;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+input::placeholder {
+    color: #eee;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 15px;
+    font-weight: 500;
+    background: linear-gradient(135deg, #00f260, #0575e6);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.result-box {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.2);
+    text-align: center;
+}
+
+.progress-container {
+    width: 100%;
+    height: 12px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.8s ease;
+}
+
+.clicked {
+    background: #00f260;
+}
+
+.not-clicked {
+    background: #ff416c;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>CTR Prediction AI</h2>
+
+    <form action="/predict" method="post">
+
+        <label>Age</label>
+        <input type="number" name="age" required>
+
+        <label>Device Type</label>
+        <select name="device_type">
+            <option value="mobile">Mobile</option>
+            <option value="desktop">Desktop</option>
+            <option value="tablet">Tablet</option>
+        </select>
+
+        <label>Ad Category</label>
+        <select name="ad_category">
+            <option value="tech">Tech</option>
+            <option value="fashion">Fashion</option>
+            <option value="sports">Sports</option>
+            <option value="food">Food</option>
+        </select>
+
+        <label>Time of Day</label>
+        <select name="time_of_day">
+            <option value="morning">Morning</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="evening">Evening</option>
+            <option value="night">Night</option>
+        </select>
+
+        <label>Previous Clicks</label>
+        <input type="number" name="previous_clicks" required>
+
+        <button type="submit">Predict Probability</button>
+    </form>
+
+    {% if probability_text %}
+    {% set prob_value = probability_text.split(': ')[1] | float %}
+    <div class="result-box">
+        <h3>{{ prediction_text }}</h3>
+        <p>{{ probability_text }}</p>
+
+        <div class="progress-container">
+            <div class="progress-bar 
+                {% if prob_value > 0.5 %}clicked{% else %}not-clicked{% endif %}"
+                style="width: {{ prob_value * 100 }}%;">
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
